@@ -300,6 +300,87 @@
         background-color: #ffffff;
     }
 
+    #receiveStockModalGeneral .modal-content {
+        max-height: calc(100vh - 2rem);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    #receiveStockModalGeneral .modal-header-custom {
+        flex: 0 0 auto;
+    }
+
+    #receiveStockModalGeneral .modal-body-custom {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        padding-bottom: 1rem;
+    }
+
+    #receiveStockForm .footer-action-row {
+        position: sticky;
+        bottom: -1rem;
+        z-index: 2;
+        padding-top: 1rem;
+        background: #fff;
+    }
+
+    #receiveStockMaterialSelect {
+        display: none;
+    }
+
+    #receiveStockMaterialDropdown {
+        position: relative;
+        width: 100%;
+    }
+
+    #receiveStockMaterialDropdown .receive-material-trigger {
+        width: 100%;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    #receiveStockMaterialDropdown .receive-material-menu {
+        position: absolute;
+        z-index: 1080;
+        top: calc(100% + 2px);
+        left: 0;
+        right: 0;
+        max-height: 288px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 4px 0;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+    }
+
+    #receiveStockMaterialDropdown .receive-material-option {
+        display: block;
+        width: 100%;
+        min-height: 28px;
+        padding: 4px 38px;
+        border: 0;
+        background: #fff;
+        color: #243047;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    #receiveStockMaterialDropdown .receive-material-option:hover,
+    #receiveStockMaterialDropdown .receive-material-option[aria-selected="true"] {
+        background: #1769d2;
+        color: #fff;
+    }
+
     .modal-receive-stock .modal-header-custom {
         padding: 1.5rem 1.5rem 0.5rem 1.5rem;
         display: flex;
@@ -2120,6 +2201,61 @@
         flex: 0 0 auto;
         margin-top: 0;
         background: #ffffff;
+    }
+
+    #allocateMaterialSelect {
+        display: none;
+    }
+
+    #allocateMaterialDropdown {
+        position: relative;
+        width: 100%;
+    }
+
+    #allocateMaterialDropdown .allocation-material-trigger {
+        width: 100%;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    #allocateMaterialDropdown .allocation-material-menu {
+        position: absolute;
+        z-index: 1080;
+        top: calc(100% + 2px);
+        left: 0;
+        right: 0;
+        max-height: 288px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 4px 0;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+    }
+
+    #allocateMaterialDropdown .allocation-material-option {
+        display: block;
+        width: 100%;
+        min-height: 28px;
+        padding: 4px 38px;
+        border: 0;
+        background: #fff;
+        color: #243047;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    #allocateMaterialDropdown .allocation-material-option:hover,
+    #allocateMaterialDropdown .allocation-material-option[aria-selected="true"] {
+        background: #1769d2;
+        color: #fff;
     }
 
     @media (max-width: 991.98px) {
@@ -5072,6 +5208,72 @@
         const receiveStockModal = document.getElementById('receiveStockModalGeneral');
         const receiveStockForm = document.getElementById('receiveStockForm');
         const receiveStockSelect = document.getElementById('receiveStockMaterialSelect');
+        let syncReceiveStockMaterialDropdown = () => {};
+
+        if (receiveStockSelect) {
+            const dropdown = document.createElement('div');
+            dropdown.id = 'receiveStockMaterialDropdown';
+            dropdown.innerHTML = `
+                <button type="button" class="control-field-input receive-material-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="receive-material-label">Select material</span>
+                </button>
+                <div class="receive-material-menu" role="listbox" hidden></div>
+            `;
+            receiveStockSelect.parentElement.appendChild(dropdown);
+            receiveStockSelect.removeAttribute('required');
+
+            const trigger = dropdown.querySelector('.receive-material-trigger');
+            const label = dropdown.querySelector('.receive-material-label');
+            const menu = dropdown.querySelector('.receive-material-menu');
+            const rows = [];
+
+            const closeDropdown = () => {
+                menu.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+            };
+
+            Array.from(receiveStockSelect.options).forEach((option, index) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'receive-material-option';
+                item.setAttribute('role', 'option');
+                item.setAttribute('aria-selected', 'false');
+                item.textContent = option.textContent.trim();
+                item.addEventListener('click', () => {
+                    receiveStockSelect.selectedIndex = index;
+                    receiveStockSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                    closeDropdown();
+                });
+                rows.push(item);
+                menu.appendChild(item);
+            });
+
+            syncReceiveStockMaterialDropdown = () => {
+                const selectedIndex = receiveStockSelect.selectedIndex;
+                label.textContent = receiveStockSelect.options[selectedIndex]?.textContent.trim() || 'Select material';
+                rows.forEach((row, index) => row.setAttribute('aria-selected', String(index === selectedIndex)));
+            };
+
+            trigger.addEventListener('click', () => {
+                const willOpen = menu.hidden;
+                menu.hidden = !willOpen;
+                trigger.setAttribute('aria-expanded', String(willOpen));
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!dropdown.contains(event.target)) closeDropdown();
+            });
+
+            receiveStockForm?.addEventListener('submit', (event) => {
+                if (!receiveStockSelect.value) {
+                    event.preventDefault();
+                    trigger.focus();
+                    menu.hidden = false;
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        }
+
         const receiveStockTextInput = document.getElementById('receiveStockMaterialInput');
         const receiveStockCategoryInput = document.getElementById('receiveStockMaterialCategoryInput');
         const receiveStockSubmitRoute = '{{ route('admin.inventory.materials.receive') }}';
@@ -5227,6 +5429,7 @@
 
         if (receiveStockSelect) {
             receiveStockSelect.addEventListener('change', function () {
+                syncReceiveStockMaterialDropdown();
                 toggleNewMaterialInput();
                 updateMaterialSummaryFromSelection();
             });
@@ -5253,12 +5456,82 @@
                     }
 
                     updateMaterialSummaryFromSelection();
+                    syncReceiveStockMaterialDropdown();
                 }
             });
         }
 
         const allocateMaterialModal = document.getElementById('allocateMaterialModal');
         const allocateMaterialForm = document.getElementById('allocateMaterialForm');
+        const allocateMaterialSelect = document.getElementById('allocateMaterialSelect');
+
+        if (allocateMaterialSelect) {
+            const dropdown = document.createElement('div');
+            dropdown.id = 'allocateMaterialDropdown';
+            dropdown.innerHTML = `
+                <button type="button" class="control-field-input allocation-material-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="allocation-material-label">Select material</span>
+                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="allocation-material-menu" role="listbox" hidden></div>
+            `;
+            allocateMaterialSelect.parentElement.appendChild(dropdown);
+            allocateMaterialSelect.removeAttribute('required');
+
+            const trigger = dropdown.querySelector('.allocation-material-trigger');
+            const label = dropdown.querySelector('.allocation-material-label');
+            const menu = dropdown.querySelector('.allocation-material-menu');
+
+            const closeDropdown = () => {
+                menu.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+            };
+
+            Array.from(allocateMaterialSelect.options).forEach((option, index) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'allocation-material-option';
+                item.setAttribute('role', 'option');
+                item.setAttribute('aria-selected', 'false');
+                item.textContent = option.textContent.trim();
+                item.addEventListener('click', () => {
+                    allocateMaterialSelect.selectedIndex = index;
+                    allocateMaterialSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                    label.textContent = option.textContent.trim();
+                    menu.querySelectorAll('[role="option"]').forEach((row) => row.setAttribute('aria-selected', 'false'));
+                    item.setAttribute('aria-selected', 'true');
+                    closeDropdown();
+                });
+                menu.appendChild(item);
+            });
+
+            trigger.addEventListener('click', () => {
+                const willOpen = menu.hidden;
+                menu.hidden = !willOpen;
+                trigger.setAttribute('aria-expanded', String(willOpen));
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!dropdown.contains(event.target)) closeDropdown();
+            });
+
+            allocateMaterialForm?.addEventListener('submit', (event) => {
+                if (!allocateMaterialSelect.value) {
+                    event.preventDefault();
+                    trigger.focus();
+                    menu.hidden = false;
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            allocateMaterialForm?.addEventListener('reset', () => {
+                window.setTimeout(() => {
+                    label.textContent = 'Select material';
+                    menu.querySelectorAll('[role="option"]').forEach((row) => row.setAttribute('aria-selected', 'false'));
+                    closeDropdown();
+                }, 0);
+            });
+        }
 
         if (allocateMaterialModal && allocateMaterialForm) {
             allocateMaterialModal.addEventListener('show.bs.modal', function () {

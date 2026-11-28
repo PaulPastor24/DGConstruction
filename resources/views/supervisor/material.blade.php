@@ -485,10 +485,131 @@
             flex: 1 1 0;
         }
     }
+.material-modal select.material-picker-native {
+    display: none !important;
+}
+
+.material-modal .material-picker {
+    position: relative;
+    width: 100%;
+}
+
+.material-modal .material-picker-trigger {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+}
+
+.material-modal .material-picker-menu {
+    position: absolute;
+    z-index: 1080;
+    top: calc(100% + 2px);
+    right: 0;
+    left: 0;
+    max-height: 336px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+}
+
+.material-modal .material-picker-option {
+    display: block;
+    width: 100%;
+    min-height: 28px;
+    padding: 4px 40px;
+    border: 0;
+    background: #fff;
+    color: #334155;
+    text-align: left;
+    cursor: pointer;
+}
+
+.material-modal .material-picker-option:hover,
+.material-modal .material-picker-option[aria-selected="true"] {
+    background: #1769d2;
+    color: #fff;
+}
 </style>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.material-modal select[name="material_id"]').forEach(function (select) {
+            select.classList.add('material-picker-native');
+            select.removeAttribute('required');
+
+            const picker = document.createElement('div');
+            picker.className = 'material-picker';
+            picker.innerHTML = `
+                <button type="button" class="material-picker-trigger w-full bg-white px-4 py-3 text-sm border border-gray-200 rounded-input focus:outline-none focus:ring-2 focus:ring-brand-dark transition font-medium text-gray-700" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="material-picker-label"></span>
+                </button>
+                <div class="material-picker-menu" role="listbox" hidden></div>
+            `;
+            select.parentElement.appendChild(picker);
+
+            const trigger = picker.querySelector('.material-picker-trigger');
+            const label = picker.querySelector('.material-picker-label');
+            const menu = picker.querySelector('.material-picker-menu');
+            const options = [];
+
+            const closePicker = function () {
+                menu.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+            };
+
+            const syncPicker = function () {
+                const index = select.selectedIndex;
+                label.textContent = select.options[index]?.textContent.trim() || 'Select material...';
+                options.forEach(function (item, optionIndex) {
+                    item.setAttribute('aria-selected', String(optionIndex === index));
+                });
+            };
+
+            Array.from(select.options).forEach(function (option, index) {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'material-picker-option';
+                item.setAttribute('role', 'option');
+                item.setAttribute('aria-selected', 'false');
+                item.disabled = option.disabled;
+                item.textContent = option.textContent.trim();
+                item.addEventListener('click', function () {
+                    select.selectedIndex = index;
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                    syncPicker();
+                    closePicker();
+                });
+                options.push(item);
+                menu.appendChild(item);
+            });
+
+            trigger.addEventListener('click', function () {
+                const opening = menu.hidden;
+                menu.hidden = !opening;
+                trigger.setAttribute('aria-expanded', String(opening));
+            });
+
+            select.addEventListener('change', syncPicker);
+            select.form?.addEventListener('reset', function () {
+                window.setTimeout(function () {
+                    syncPicker();
+                    closePicker();
+                }, 0);
+            });
+            document.addEventListener('click', function (event) {
+                if (!picker.contains(event.target)) closePicker();
+            });
+            syncPicker();
+        });
+
         const forms = [
             document.getElementById('material-filters-form'),
             document.getElementById('requests-filters-form'),
