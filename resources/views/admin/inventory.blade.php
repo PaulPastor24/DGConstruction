@@ -301,6 +301,7 @@
     }
 
     #receiveStockModalGeneral .modal-content {
+        height: calc(100vh - 2rem);
         max-height: calc(100vh - 2rem);
         display: flex;
         flex-direction: column;
@@ -314,15 +315,14 @@
     #receiveStockModalGeneral .modal-body-custom {
         flex: 1 1 auto;
         min-height: 0;
-        overflow-y: auto;
-        padding-bottom: 1rem;
+        overflow: hidden;
+        padding-bottom: 0.5rem;
     }
 
     #receiveStockForm .footer-action-row {
-        position: sticky;
-        bottom: -1rem;
-        z-index: 2;
-        padding-top: 1rem;
+        position: static;
+        flex: 0 0 auto;
+        padding-top: 0.75rem;
         background: #fff;
     }
 
@@ -2181,6 +2181,7 @@
         max-height: calc(100vh - 2rem);
         display: flex;
         flex-direction: column;
+        overflow: visible;
     }
 
     #allocateMaterialModal form {
@@ -2191,9 +2192,9 @@
     }
 
     #allocateMaterialModal .modal-body-custom {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
+        flex: 0 1 auto;
+        min-height: auto;
+        overflow: visible;
         padding-bottom: 1.5rem;
     }
 
