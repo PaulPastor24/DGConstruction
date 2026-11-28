@@ -1,0 +1,12 @@
+flowchart TD
+    Start([Open Reports]) --> Choice{What do you need to do?}
+    Choice -- Add a report --> Project[Choose project and phase]
+    Project --> Write[Enter date and progress details]
+    Write --> Attach[Add photos if needed]
+    Attach --> Submit[Submit report for review]
+    Submit --> Status[Check report status]
+    Choice -- Check a report --> Status
+    Status --> Result{Returned for changes?}
+    Result -- Yes --> Edit[Update the report]
+    Edit --> Submit
+    Result -- No --> Done([Report is under review or approved])

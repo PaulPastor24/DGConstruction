@@ -1,0 +1,8 @@
+flowchart TD
+    Start([Open Workers]) --> List[View the worker list]
+    List --> Select{Choose a worker or group}
+    Select --> Project[Choose an assigned project]
+    Project --> Allocate[Allocate workers to the project]
+    Allocate --> Confirm{Allocation correct?}
+    Confirm -- No --> Project
+    Confirm -- Yes --> Done([Workers are assigned])

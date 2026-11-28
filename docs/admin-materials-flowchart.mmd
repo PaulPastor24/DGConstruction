@@ -1,0 +1,14 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Inventory[Open Inventory]
+    Inventory --> Materials[Choose Materials]
+    Materials --> Choice{What do you need to do?}
+    Choice -- Add stock --> Add[Add a material or record a delivery]
+    Add --> Stocked([Stock is updated])
+    Choice -- Handle a project request --> Request[Open the project's material request]
+    Request --> Decision{Approve the request?}
+    Decision -- Yes --> Allocate[Choose the project and quantity to allocate]
+    Allocate --> Update[Confirm the allocation]
+    Update --> Allocated([Materials are allocated to the project])
+    Decision -- No --> Decline[Decline the request]
+    Decline --> Closed([Request is closed])

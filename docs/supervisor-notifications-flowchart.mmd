@@ -1,0 +1,8 @@
+flowchart TD
+    Start([Open Notifications]) --> List[View new and past notifications]
+    List --> Choice{What do you want to do?}
+    Choice -- Open one --> Open[Open the related update]
+    Open --> Read[Mark it as read]
+    Choice -- Mark all read --> All[Mark all notifications as read]
+    Read --> Done([Notifications updated])
+    All --> Done

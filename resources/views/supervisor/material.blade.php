@@ -1120,15 +1120,12 @@
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
                                     <i class="bi bi-box"></i>
                                 </span>
-                                <select x-ref="materialSelect" x-model="selectedMaterialId" name="material_id" @change="selectedUnit = $event.target.selectedOptions[0].dataset.unit || ''" class="w-full appearance-none bg-white pl-10 pr-10 py-3 text-sm border border-gray-200 rounded-input focus:outline-none focus:ring-2 focus:ring-brand-dark transition font-medium text-gray-700" required>
+                                <select x-ref="materialSelect" x-model="selectedMaterialId" name="material_id" @change="selectedUnit = $event.target.selectedOptions[0].dataset.unit || ''" class="w-full bg-white pl-10 pr-10 py-3 text-sm border border-gray-200 rounded-input focus:outline-none focus:ring-2 focus:ring-brand-dark transition font-medium text-gray-700" required>
                                     <option value="" disabled>Select material...</option>
                                     @foreach($materials_list as $material)
                                         <option value="{{ $material->id }}" data-unit="{{ $material->unit }}" @if(old('material_id') == $material->id) selected @endif>{{ $material->name }}</option>
                                     @endforeach
                                 </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
-                                    <i class="bi bi-chevron-down text-xs"></i>
-                                </div>
                             </div>
                         </div>
 

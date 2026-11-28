@@ -1,0 +1,13 @@
+flowchart TD
+    Start([Open Face Check-in]) --> Choose{Set up a worker or record attendance?}
+    Choose -- Set up worker --> Worker[Select or register the worker]
+    Worker --> Capture[Follow prompts to capture face samples]
+    Capture --> SaveFace[Save face setup]
+    SaveFace --> Ready([Worker is ready for face check-in])
+    Choose -- Record attendance --> Scan[Start camera and scan the worker]
+    Scan --> Match{Correct worker found?}
+    Match -- No --> Retry[Try again or use manual attendance]
+    Retry --> Scan
+    Match -- Yes --> Confirm[Confirm the match]
+    Confirm --> Save[Save attendance]
+    Save --> Done([Attendance recorded])

@@ -1,0 +1,11 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open supervisor dashboard]
+    Dashboard --> Projects{More than one assigned project?}
+    Projects -- Yes --> Choose[Choose a project]
+    Projects -- No --> View[View project summary]
+    Choose --> View
+    View --> Task{What do you need?}
+    Task -- Attendance --> Attendance[Open Attendance]
+    Task -- Progress report --> Report[Open Reports]
+    Task -- Work plan --> Plan[Open Phases or Timeline]
+    Task -- Materials --> Materials[Open Materials]

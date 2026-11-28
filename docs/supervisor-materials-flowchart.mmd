@@ -1,0 +1,13 @@
+flowchart TD
+    Start([Open Materials]) --> Project[Choose an assigned project]
+    Project --> Choice{What do you need to do?}
+    Choice -- Request supplies --> Request[Choose material and quantity]
+    Request --> Submit[Send request to admin]
+    Submit --> Wait[Check request status]
+    Wait --> Approved{Approved?}
+    Approved -- No --> Update[Review status or request again]
+    Approved -- Yes --> Usage[Record material used]
+    Choice -- Record material use --> Usage
+    Usage --> Details[Choose phase, quantity, and date]
+    Details --> Save[Save usage details and optional photo]
+    Save --> Done([Material record updated])

@@ -2163,8 +2163,11 @@ class AdminDashboardController extends Controller
             $hasDelivery = Schema::hasTable('material_deliveries')
                 ? DB::table('material_deliveries')->where('material_id', $material->id)->exists()
                 : false;
+            $hasAllocation = Schema::hasTable('project_materials')
+                ? DB::table('project_materials')->where('material_id', $material->id)->exists()
+                : false;
 
-            if ($hasUsage || $hasDelivery) {
+            if ($hasUsage || $hasDelivery || $hasAllocation) {
                 return redirect()->back()->with('error', 'Unable to delete. This material has already been used in project records.');
             }
 

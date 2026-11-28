@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph Milestones[Add project milestones]
+        direction LR
+        AddMilestone[Add a milestone<br/>to the phase] --> MoreMilestones{More milestones?}
+        MoreMilestones -- Yes --> AddMilestone
+        MoreMilestones -- No --> Done([Project plan ready])
+    end
+
+    subgraph Phases[Add project phases]
+        direction RL
+        AddPhase[Add a work phase<br/>and its dates] --> MorePhases{More phases?}
+        MorePhases -- Yes --> AddPhase
+        MorePhases -- No --> ChoosePhase[Choose a phase<br/>for its milestones]
+    end
+
+    subgraph Setup[Set up the project]
+        direction LR
+        Start([Sign in]) --> Dashboard[Admin dashboard] --> Projects[Open Projects] --> New[Choose Add project]
+        New --> Details[Enter project name, client,<br/>location, and dates]
+        Details --> Supervisor[Choose a supervisor<br/>if known]
+        Supervisor --> Save[Save the project]
+    end
+
+    Save --> AddPhase
+    ChoosePhase --> AddMilestone

@@ -1,0 +1,9 @@
+flowchart TD
+    Start([Open Attendance]) --> Project[Choose the project]
+    Project --> Method{How will you record attendance?}
+    Method -- Face check-in --> Face[Open face check-in]
+    Method -- Manual entry --> Manual[Choose the worker and enter attendance]
+    Face --> Confirm[Confirm the worker and attendance details]
+    Manual --> Confirm
+    Confirm --> Save[Save the attendance]
+    Save --> Done([Attendance recorded])

@@ -1,0 +1,8 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Users[Open User Accounts]
+    Users --> Add[Choose Add user]
+    Add --> Details[Enter the person's name and contact details]
+    Details --> Role[Choose the person's role]
+    Role --> Save[Save the account]
+    Save --> Done([The account is ready to use])

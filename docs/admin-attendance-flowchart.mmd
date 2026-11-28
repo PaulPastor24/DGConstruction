@@ -1,0 +1,16 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Attendance[Open Attendance]
+    Attendance --> Choice{What do you need to do?}
+    Choice -- Record attendance --> Method{How will you record it?}
+    Method -- Face check-in --> Scan[Scan the worker and confirm the match]
+    Method -- Enter it manually --> Manual[Enter the worker and attendance details]
+    Scan --> Save[Save the attendance record]
+    Manual --> Save
+    Save --> Done([Attendance recorded])
+    Choice -- Review attendance --> View[Check attendance records]
+    View --> Report{Need an attendance summary?}
+    Report -- Yes --> Preview[Preview the attendance report]
+    Preview --> Send[Send the report]
+    Send --> Finished([Done])
+    Report -- No --> Finished

@@ -1,0 +1,14 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Choice{What would you like to update?}
+    Choice -- Personal details --> Profile[Open Profile]
+    Profile --> EditProfile[Update your name or contact details]
+    EditProfile --> SaveProfile[Save your changes]
+    Choice -- Profile photo --> Photo[Choose a new profile photo]
+    Photo --> SavePhoto[Save the photo]
+    Choice -- Password --> Password[Open password settings]
+    Password --> ChangePassword[Enter and confirm the new password]
+    ChangePassword --> SavePassword[Save the new password]
+    SaveProfile --> Done([Changes saved])
+    SavePhoto --> Done
+    SavePassword --> Done

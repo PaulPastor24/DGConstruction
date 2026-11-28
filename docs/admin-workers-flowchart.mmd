@@ -1,0 +1,10 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Attendance[Open Attendance]
+    Attendance --> Register[Choose Register worker]
+    Register --> Details[Enter the worker's details]
+    Details --> Save[Save the worker]
+    Save --> Face{Set up face check-in now?}
+    Face -- Yes --> Enroll[Follow the steps to register the worker's face]
+    Face -- No --> Ready([Worker is ready for attendance])
+    Enroll --> Ready

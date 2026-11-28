@@ -1,0 +1,18 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Reports[Open Reports]
+    Reports --> Choice{What do you need to do?}
+    Choice -- Add a report --> Add[Choose a project and phase]
+    Add --> Write[Enter progress details and add photos if needed]
+    Write --> Submit[Save or submit the report]
+    Submit --> Done([Report saved])
+    Choice -- View a report --> Open[Open a submitted report]
+    Open --> Review{Is the report ready to approve?}
+    Review -- No --> Return[Send it back with a note about changes]
+    Return --> Update[Supervisor updates and resubmits it]
+    Update --> Open
+    Review -- Yes --> Approve[Approve the report]
+    Approve --> Publish{Should the client see it?}
+    Publish -- Yes --> Share[Publish it for the client]
+    Publish -- No --> Finish([Review complete])
+    Share --> Finish

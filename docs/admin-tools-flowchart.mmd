@@ -1,0 +1,16 @@
+flowchart TD
+    Start([Sign in]) --> Dashboard[Open the admin dashboard]
+    Dashboard --> Inventory[Open Inventory]
+    Inventory --> Tools[Choose Tools]
+    Tools --> Choice{What do you need to do?}
+    Choice -- Add a tool --> Add[Enter the tool or equipment details]
+    Add --> Save[Save the tool]
+    Choice -- Give a tool to a worker --> Select[Choose an available tool and worker]
+    Select --> Issue[Record the tool as issued]
+    Save --> Available([Tool is in the inventory])
+    Issue --> Loan[Tool is assigned to the worker]
+    Loan --> Returned{What happened to the tool?}
+    Returned -- Returned --> Return[Record the return]
+    Returned -- Lost --> Lost[Mark the tool as lost]
+    Return --> Done([Tool record is updated])
+    Lost --> Done

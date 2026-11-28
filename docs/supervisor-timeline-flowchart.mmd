@@ -1,0 +1,6 @@
+flowchart TD
+    Start([Open Timeline]) --> Project[Choose an assigned project]
+    Project --> View[Review the project schedule and milestones]
+    View --> More{Choose another project?}
+    More -- Yes --> Project
+    More -- No --> Done([Timeline reviewed])

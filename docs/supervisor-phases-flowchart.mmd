@@ -1,0 +1,6 @@
+flowchart TD
+    Start([Open Phases]) --> Project[Choose an assigned project]
+    Project --> View[Review phases, dates, and progress]
+    View --> NeedReport{Need to report progress?}
+    NeedReport -- Yes --> Report[Open Reports and submit an update]
+    NeedReport -- No --> Done([Phase information reviewed])

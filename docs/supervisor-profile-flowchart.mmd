@@ -1,0 +1,11 @@
+flowchart TD
+    Start([Open Profile]) --> Choice{What do you want to update?}
+    Choice -- Personal details --> Details[Edit name or contact information]
+    Details --> SaveDetails[Save profile]
+    Choice -- Profile photo --> Photo[Choose a new photo]
+    Photo --> SavePhoto[Save photo]
+    Choice -- Password --> Password[Enter current and new password]
+    Password --> SavePassword[Save password]
+    SaveDetails --> Done([Profile updated])
+    SavePhoto --> Done
+    SavePassword --> Done
